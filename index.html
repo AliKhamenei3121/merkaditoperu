@@ -22,6 +22,7 @@
   --muted: #64748B;
   --border: #E2E8F0;
   --gold: #F59E0B;
+  --green: #16A34A;
   --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
   --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.09);
   --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.14);
@@ -94,27 +95,34 @@ header{
 .nav a.l:hover{color:var(--primary)}
 @media(max-width:760px){.nav a.l{display:none}}
 
-/* Botones */
+/* Botones generales */
 .btn{
   display:inline-flex;
   align-items:center;
   justify-content:center;
   gap:8px;
   font:700 .95rem 'Plus Jakarta Sans',sans-serif;
-  padding:13px 26px;
+  padding:14px 28px;
   border:0;
-  border-radius:14px;
+  border-radius:999px;
   cursor:pointer;
   text-decoration:none;
   color:#fff;
   background:linear-gradient(135deg,var(--primary),var(--primary-dark));
   box-shadow:0 8px 20px rgba(225,29,72,0.28);
-  transition:transform .15s,box-shadow .15s,filter .15s;
+  transition:transform .18s,box-shadow .18s,filter .18s;
 }
 .btn:hover{
   transform:translateY(-2px);
-  box-shadow:0 12px 24px rgba(225,29,72,0.36);
-  filter:brightness(1.04);
+  box-shadow:0 12px 26px rgba(225,29,72,0.38);
+  filter:brightness(1.05);
+}
+.btn.wa{
+  background:linear-gradient(135deg,#22C55E,#15803D);
+  box-shadow:0 8px 20px rgba(22,163,74,0.32);
+}
+.btn.wa:hover{
+  box-shadow:0 12px 26px rgba(22,163,74,0.42);
 }
 .btn.sec{
   background:var(--surface);
@@ -127,39 +135,31 @@ header{
   background:var(--surface-alt);
   box-shadow:var(--shadow-md);
 }
-.btn.dark{
-  background:var(--navy);
-  color:#fff;
-  box-shadow:0 8px 20px rgba(15,23,42,0.22);
-}
 .btn.chico{
-  padding:10px 16px;
+  padding:10px 18px;
   font-size:.88rem;
-  border-radius:11px;
 }
 
-/* Pantalla Principal (Hero mejorado sin cuadro blanco) */
+/* Pantalla Principal (Hero con imagen putita.jpg de fondo y diseño mejorado) */
 .hero{
-  background:radial-gradient(circle at 15% 20%, #1E293B 0%, #0F172A 60%, #090D16 100%);
+  background:
+    linear-gradient(180deg, rgba(9, 13, 22, 0.72) 0%, rgba(15, 23, 42, 0.86) 65%, rgba(9, 13, 22, 0.96) 100%),
+    url('putita.jpg') center center / cover no-repeat;
   color:#fff;
   position:relative;
   overflow:hidden;
-  padding:84px 0 92px;
+  padding:96px 0 104px;
   text-align:center;
 }
-.hero::before{
+.hero::after{
   content:"";
   position:absolute;
-  width:520px;
-  height:520px;
-  background:radial-gradient(circle, rgba(225,29,72,0.24) 0%, transparent 70%);
-  top:-140px;
-  left:50%;
-  transform:translateX(-50%);
+  inset:0;
+  background:radial-gradient(circle at 50% 35%, rgba(225,29,72,0.22) 0%, transparent 65%);
   pointer-events:none;
 }
 .hero-inner{
-  max-width:780px;
+  max-width:800px;
   margin:0 auto;
   display:flex;
   flex-direction:column;
@@ -167,36 +167,52 @@ header{
   position:relative;
   z-index:2;
 }
+.hero-logo-wrap{
+  position:relative;
+  margin-bottom:22px;
+}
+.hero-logo-wrap::before{
+  content:"";
+  position:absolute;
+  inset:-8px;
+  border-radius:50%;
+  background:linear-gradient(135deg, var(--primary), var(--gold));
+  opacity:.75;
+  filter:blur(10px);
+  z-index:-1;
+}
 .hero-logo{
-  width:108px;
-  height:108px;
+  width:116px;
+  height:116px;
   border-radius:50%;
   object-fit:cover;
-  border:4px solid rgba(255,255,255,0.18);
-  box-shadow:0 14px 35px rgba(0,0,0,0.45), 0 0 0 6px rgba(225,29,72,0.25);
-  margin-bottom:22px;
+  border:4px solid rgba(255,255,255,0.9);
+  box-shadow:0 16px 38px rgba(0,0,0,0.6);
+  display:block;
 }
 .hero-badge{
   display:inline-flex;
   align-items:center;
   gap:8px;
-  background:rgba(255,255,255,0.1);
-  border:1px solid rgba(255,255,255,0.16);
-  color:#FDA4AF;
+  background:rgba(15, 23, 42, 0.65);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.22);
+  color:#FDE68A;
   font-weight:700;
-  font-size:.85rem;
-  letter-spacing:.04em;
+  font-size:.84rem;
+  letter-spacing:.06em;
   text-transform:uppercase;
-  padding:7px 16px;
+  padding:8px 18px;
   border-radius:999px;
-  margin-bottom:18px;
+  margin-bottom:20px;
 }
 .hero h1{
-  font-size:clamp(2.8rem,7vw,5rem);
+  font-size:clamp(2.9rem,7.2vw,5.2rem);
   font-weight:900;
-  line-height:1.03;
+  line-height:1.02;
   color:#fff;
   margin-bottom:18px;
+  text-shadow:0 6px 24px rgba(0,0,0,0.55);
 }
 .hero h1 span{
   background:linear-gradient(90deg, #FB7185, #FBBF24);
@@ -204,12 +220,33 @@ header{
   -webkit-text-fill-color:transparent;
 }
 .hero p.sub{
-  font-size:1.15rem;
-  color:#CBD5E1;
-  max-width:600px;
-  margin:0 auto 32px;
+  font-size:1.16rem;
+  color:#E2E8F0;
+  max-width:620px;
+  margin:0 auto 34px;
   font-weight:500;
+  text-shadow:0 2px 12px rgba(0,0,0,0.5);
 }
+.hero-stats{
+  display:flex;
+  gap:24px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin-top:38px;
+  padding-top:26px;
+  border-top:1px solid rgba(255,255,255,0.14);
+}
+.hero-stat{
+  background:rgba(255,255,255,0.07);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,0.12);
+  padding:10px 20px;
+  border-radius:999px;
+  font-size:.88rem;
+  font-weight:700;
+  color:#F8FAFC;
+}
+.hero-stat strong{color:#FBBF24}
 .acc{
   display:flex;
   gap:14px;
@@ -217,17 +254,18 @@ header{
   justify-content:center;
 }
 .hero .btn.sec{
-  background:rgba(255,255,255,0.08);
+  background:rgba(255,255,255,0.12);
+  backdrop-filter:blur(8px);
   color:#fff;
-  border-color:rgba(255,255,255,0.2);
+  border-color:rgba(255,255,255,0.28);
 }
 .hero .btn.sec:hover{
-  background:rgba(255,255,255,0.16);
+  background:rgba(255,255,255,0.22);
   border-color:#fff;
 }
 
 /* Secciones */
-.seccion{padding:72px 0}
+.seccion{padding:76px 0}
 .tit{text-align:center;margin-bottom:28px}
 .tit h2{
   font-size:clamp(2rem,4.5vw,3rem);
@@ -249,7 +287,7 @@ header{
 .buscador input{
   padding:16px 22px 16px 50px;
   font-size:1.02rem;
-  border-radius:18px;
+  border-radius:999px;
   border:2px solid var(--border);
   background:var(--surface);
   box-shadow:var(--shadow-md);
@@ -261,7 +299,7 @@ header{
 }
 .buscador svg{
   position:absolute;
-  left:18px;
+  left:20px;
   top:50%;
   transform:translateY(-50%);
   width:20px;
@@ -411,8 +449,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);outline:none
   margin-top:10px;
 }
 .btn-edit{
-  padding:10px 12px;
-  border-radius:11px;
+  padding:10px 14px;
+  border-radius:999px;
   border:1.5px solid var(--border);
   background:var(--surface-alt);
   color:var(--navy);
@@ -437,10 +475,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);outline:none
   color:var(--slate);
 }
 
-/* Modal detalle */
+/* Modal detalle y Modal Pago QR */
 dialog{
   border:0;
-  border-radius:24px;
+  border-radius:26px;
   max-width:780px;
   width:calc(100% - 28px);
   margin:auto;
@@ -450,7 +488,7 @@ dialog{
   overflow:hidden;
   box-shadow:0 25px 65px rgba(15,23,42,0.45);
 }
-dialog::backdrop{background:rgba(15,23,42,0.68);backdrop-filter:blur(4px)}
+dialog::backdrop{background:rgba(15,23,42,0.72);backdrop-filter:blur(5px)}
 .det{display:grid;grid-template-columns:1fr 1fr}
 .det .foto{aspect-ratio:auto;min-height:340px;cursor:default;border-radius:0}
 .det .txt{padding:30px;display:flex;flex-direction:column;gap:12px;max-height:85vh;overflow:auto}
@@ -460,6 +498,54 @@ dialog::backdrop{background:rgba(15,23,42,0.68);backdrop-filter:blur(4px)}
 .det dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-weight:600;font-size:.9rem;border-top:1px solid var(--border);padding-top:14px}
 .det dt{color:var(--muted)}
 .det dd{color:var(--navy);font-weight:700}
+
+/* Modal QR de Pago S/ 10 */
+#modal-pago{max-width:460px;text-align:center}
+.pago-box{padding:32px 26px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.pago-badge{
+  background:#FEF3C7;
+  color:#92400E;
+  border:1px solid #F59E0B;
+  font-weight:800;
+  font-size:.82rem;
+  padding:6px 14px;
+  border-radius:999px;
+}
+.pago-box h3{font-size:1.65rem;font-weight:900;color:var(--navy)}
+.pago-monto{
+  font-family:'Outfit',sans-serif;
+  font-size:2.4rem;
+  font-weight:900;
+  color:var(--primary);
+  line-height:1;
+}
+.qr-frame{
+  background:#fff;
+  padding:14px;
+  border-radius:20px;
+  border:2px dashed var(--primary);
+  box-shadow:var(--shadow-md);
+  max-width:260px;
+  width:100%;
+}
+.qr-frame img{
+  width:100%;
+  height:auto;
+  border-radius:12px;
+  display:block;
+}
+.pago-resumen{
+  width:100%;
+  background:var(--surface-alt);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:12px 14px;
+  text-align:left;
+  font-size:.88rem;
+  color:var(--slate);
+}
+.pago-resumen strong{color:var(--navy)}
+
 .cerrar{
   position:absolute;
   right:14px;
@@ -478,7 +564,7 @@ dialog::backdrop{background:rgba(15,23,42,0.68);backdrop-filter:blur(4px)}
 .cerrar:hover{background:var(--primary)}
 @media(max-width:640px){.det{grid-template-columns:1fr}.det .foto{min-height:220px}}
 
-/* Vender / Editor de Plantillas */
+/* Publicar Producto + Tarifa S/ 10 */
 .vender{
   background:var(--surface);
   border-top:1px solid var(--border);
@@ -497,7 +583,31 @@ dialog::backdrop{background:rgba(15,23,42,0.68);backdrop-filter:blur(4px)}
   color:var(--navy);
   margin-bottom:12px;
 }
-.pasos{list-style:none;display:grid;gap:12px;margin-top:24px}
+.tarifa-card{
+  margin-top:20px;
+  background:linear-gradient(135deg, var(--navy) 0%, #1E293B 100%);
+  color:#fff;
+  padding:20px 22px;
+  border-radius:18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  box-shadow:var(--shadow-md);
+}
+.tarifa-card .t-info small{display:block;color:#94A3B8;font-weight:600;font-size:.82rem}
+.tarifa-card .t-info strong{font-size:1.05rem}
+.tarifa-card .t-precio{
+  background:var(--primary);
+  color:#fff;
+  font-family:'Outfit',sans-serif;
+  font-weight:900;
+  font-size:1.5rem;
+  padding:8px 16px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+.pasos{list-style:none;display:grid;gap:12px;margin-top:20px}
 .pasos li{
   background:var(--surface-alt);
   border:1px solid var(--border);
@@ -514,8 +624,9 @@ form{
   gap:16px;
   background:var(--surface-alt);
   padding:28px;
-  border-radius:22px;
+  border-radius:24px;
   border:1px solid var(--border);
+  box-shadow:var(--shadow-sm);
 }
 form .full{grid-column:1/-1}
 label{display:grid;gap:6px;font-weight:700;font-size:.88rem;color:var(--navy)}
@@ -529,7 +640,7 @@ textarea{min-height:92px;resize:vertical}
   border:1px solid #F59E0B;
   color:#92400E;
   padding:12px 16px;
-  border-radius:12px;
+  border-radius:14px;
   font-weight:700;
   font-size:.9rem;
   justify-content:space-between;
@@ -545,8 +656,8 @@ textarea{min-height:92px;resize:vertical}
   text-align:center;
 }
 .comu-logo{
-  width:72px;
-  height:72px;
+  width:76px;
+  height:76px;
   border-radius:50%;
   object-fit:cover;
   border:3px solid var(--primary);
@@ -566,31 +677,67 @@ footer{
 }
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 footer .f-brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700}
-footer .f-brand img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:1.5px solid var(--primary)}
+footer .f-brand img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1.5px solid var(--primary)}
 footer a{color:#fff;text-decoration:none;font-weight:700}
 footer a:hover{color:var(--primary)}
 
-/* Botones flotantes */
-.flot{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
-.flot a{
+/* Botones flotantes en círculo mejorados */
+.flot{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  z-index:40;
   display:flex;
-  align-items:center;
-  gap:10px;
+  flex-direction:column;
+  gap:14px;
+  align-items:flex-end;
+}
+.flot a{
+  position:relative;
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
   text-decoration:none;
   color:#fff;
-  font-weight:700;
-  font-size:.9rem;
-  padding:12px 18px 12px 14px;
-  border-radius:999px;
-  box-shadow:0 8px 22px rgba(15,23,42,0.28);
-  transition:transform .15s;
+  border:2px solid rgba(255,255,255,0.28);
+  box-shadow:0 10px 25px rgba(15,23,42,0.34);
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1), box-shadow .22s;
 }
-.flot a:hover{transform:scale(1.05)}
-.flot svg{width:22px;height:22px;fill:#fff;flex:none}
-.f-wa{background:#16A34A}
-.f-tg{background:#0284C7}
-.f-gr{background:var(--primary)}
-@media(max-width:560px){.flot a span{display:none}.flot a{padding:13px}}
+.flot a:hover{
+  transform:scale(1.12) translateY(-2px);
+  box-shadow:0 14px 30px rgba(15,23,42,0.45);
+}
+.flot a span{
+  position:absolute;
+  right:68px;
+  background:var(--navy);
+  color:#fff;
+  font-size:.82rem;
+  font-weight:700;
+  padding:7px 14px;
+  border-radius:999px;
+  white-space:nowrap;
+  box-shadow:0 6px 16px rgba(0,0,0,0.25);
+  opacity:0;
+  transform:translateX(8px);
+  pointer-events:none;
+  transition:opacity .2s, transform .2s;
+}
+.flot a:hover span{
+  opacity:1;
+  transform:translateX(0);
+}
+.flot svg{width:25px;height:25px;fill:#fff}
+.f-wa{background:linear-gradient(135deg,#22C55E,#15803D)}
+.f-tg{background:linear-gradient(135deg,#38BDF8,#0284C7)}
+.f-gr{background:linear-gradient(135deg,#F43F5E,#BE123C)}
+@media(max-width:560px){
+  .flot{right:14px;bottom:14px;gap:11px}
+  .flot a{width:50px;height:50px}
+  .flot a span{display:none}
+}
 
 #aviso{
   position:fixed;
@@ -618,7 +765,7 @@ footer a:hover{color:var(--primary)}
       <span class="brand-title">Mercadito <span>Peru</span></span>
     </a>
     <a class="l" href="#productos">Productos</a>
-    <a class="l" href="#vender">Plantillas / Vender</a>
+    <a class="l" href="#vender">Publicar Producto</a>
     <a class="l" href="#comunidad">Comunidad</a>
     <a class="btn chico" href="https://wa.me/51933940275?text=Hola%20Mercadito%20Peru" target="_blank" rel="noopener">Contactar</a>
   </div>
@@ -626,13 +773,20 @@ footer a:hover{color:var(--primary)}
 
 <section class="hero">
   <div class="wrap hero-inner">
-    <img class="hero-logo" src="tiokamar.jpg" alt="Mercadito Peru" onerror="this.style.display='none'">
-    <span class="hero-badge">Compra y vende en todo el Perú</span>
+    <div class="hero-logo-wrap">
+      <img class="hero-logo" src="tiokamar.jpg" alt="Mercadito Peru" onerror="this.style.display='none'">
+    </div>
+    <span class="hero-badge">Marketplace oficial · Todo el Perú</span>
     <h1>Bienvenido a <span>Mercadito Peru</span></h1>
-    <p class="sub">Explora el catálogo, edita cualquiera de nuestras plantillas para publicar tu producto al instante y cierra ventas directo por WhatsApp.</p>
+    <p class="sub">Explora el catálogo, publica tu producto rellenando nuestra plantilla y llega a miles de compradores directos por WhatsApp.</p>
     <div class="acc">
       <a class="btn" href="#productos">Explorar catálogo</a>
-      <a class="btn sec" href="#vender">Crear o editar plantilla</a>
+      <a class="btn sec" href="#vender">Publicar mi producto</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>100%</strong> Trato directo</div>
+      <div class="hero-stat"><strong>Envíos</strong> A todo el Perú</div>
+      <div class="hero-stat"><strong>Publicación</strong> Rápida por S/ 10</div>
     </div>
   </div>
 </section>
@@ -654,13 +808,20 @@ footer a:hover{color:var(--primary)}
 <section class="seccion vender" id="vender">
   <div class="wrap">
     <div>
-      <h2>Plantillas Editables</h2>
-      <p style="font-weight:500;color:var(--slate)">Crea una publicación nueva desde cero o presiona <strong>"Editar"</strong> en cualquiera de las 8 plantillas de arriba para modificar sus datos y subir tu propia foto.</p>
+      <h2>Publica tu Producto</h2>
+      <p style="font-weight:500;color:var(--slate)">Rellena el formulario con los datos de tu producto (o edita una plantilla existente). Al finalizar, realiza el pago de <strong>S/ 10.00</strong> con nuestro QR y los datos llegarán directo al WhatsApp del administrador para activar tu anuncio.</p>
+      <div class="tarifa-card">
+        <div class="t-info">
+          <small>Tarifa única de publicación</small>
+          <strong>Anuncio activo en Mercadito Peru</strong>
+        </div>
+        <span class="t-precio">S/ 10.00</span>
+      </div>
       <ul class="pasos">
-        <li>1. Elige una plantilla existente para editarla o llena una nueva</li>
-        <li>2. Ajusta el nombre, precio en soles y categoría</li>
-        <li>3. Sube una imagen clara de tu producto</li>
-        <li>4. Coloca tu número de WhatsApp y guarda los cambios</li>
+        <li>1. Completa el nombre, precio, categoría y descripción</li>
+        <li>2. Sube una foto clara de tu producto y tu WhatsApp</li>
+        <li>3. Escanea el QR y realiza el pago de S/ 10.00</li>
+        <li>4. Envía los datos y comprobante al WhatsApp del dueño</li>
       </ul>
       <div style="margin-top:20px">
         <button type="button" class="btn sec chico" id="btn-restaurar">Restaurar las 8 plantillas originales</button>
@@ -680,10 +841,10 @@ footer a:hover{color:var(--primary)}
       <label class="full">Descripción corta <small>(se muestra en la tarjeta)</small><input id="f-corta" maxlength="110" placeholder="Resumen rápido del producto"></label>
       <label class="full">Descripción completa <small>(se muestra en "Ver detalles": tallas, colores, garantía, medios de pago)</small><textarea id="f-larga" maxlength="700" placeholder="Detalla todo lo que el comprador necesita saber"></textarea></label>
       <label>Vendedor o tienda<input id="f-vend" maxlength="40" placeholder="Ej. Tienda Oficial"></label>
-      <label>WhatsApp del vendedor<input id="f-tel" type="tel" inputmode="numeric" maxlength="9" placeholder="9XXXXXXXX"></label>
+      <label>Tu WhatsApp (vendedor)<input id="f-tel" type="tel" inputmode="numeric" maxlength="9" required placeholder="9XXXXXXXX"></label>
       <label class="full">Foto del producto<input id="f-foto" type="file" accept="image/*"></label>
       <img class="prev full" id="prev" alt="Vista previa de la foto">
-      <button class="btn full" type="submit" id="btn-submit">Publicar producto en el catálogo</button>
+      <button class="btn full" type="submit" id="btn-submit">Continuar al pago QR (S/ 10.00)</button>
     </form>
   </div>
 </section>
@@ -706,24 +867,54 @@ footer a:hover{color:var(--primary)}
       <img src="tiokamar.jpg" alt="Mercadito Peru" onerror="this.style.display='none'">
       <span>© <span id="anio"></span> Mercadito Peru</span>
     </span>
-    <span><a href="https://wa.me/51933940275" target="_blank" rel="noopener">WhatsApp 933 940 275</a> · <a href="https://t.me/MercaditoKarma" target="_blank" rel="noopener">Telegram</a></span>
+    <span><a href="https://wa.me/51933940275" target="_blank" rel="noopener">WhatsApp Dueño: 933 940 275</a> · <a href="https://t.me/MercaditoKarma" target="_blank" rel="noopener">Telegram</a></span>
   </div>
 </footer>
 
+<!-- Modal Detalle del Producto -->
 <dialog id="modal" aria-label="Detalle del producto">
   <button class="cerrar" id="cerrar" aria-label="Cerrar">✕</button>
   <div id="detalle"></div>
 </dialog>
 
+<!-- Modal Pago QR S/ 10 + Envío al WhatsApp del Dueño -->
+<dialog id="modal-pago" aria-label="Pago de publicación">
+  <button class="cerrar" id="cerrar-pago" aria-label="Cerrar">✕</button>
+  <div class="pago-box">
+    <span class="pago-badge">Paso final · Activación de producto</span>
+    <h3>Escanea el QR y paga</h3>
+    <div class="pago-monto">S/ 10.00</div>
+    <div class="qr-frame">
+      <img src="85f30085-113c-4f46-bf22-76283da149e4.jpg" alt="QR de Pago S/ 10">
+    </div>
+    <div class="pago-resumen" id="pago-resumen"></div>
+    <p style="font-size:.85rem;color:var(--slate);font-weight:600">Luego de yapear/plinear los <strong>S/ 10.00</strong>, pulsa el botón verde para enviar los datos de tu producto y tu comprobante directo al WhatsApp del dueño.</p>
+    <button type="button" class="btn wa" id="btn-confirmar-wa" style="width:100%">
+      Enviar al WhatsApp del dueño (933 940 275)
+    </button>
+  </div>
+</dialog>
+
+<!-- Botones flotantes en círculo -->
 <nav class="flot" aria-label="Contacto rápido">
-  <a class="f-gr" href="https://t.me/MercaditoKarma" target="_blank" rel="noopener" aria-label="Unirse al grupo"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><span>Unirse al grupo</span></a>
-  <a class="f-tg" href="https://t.me/MercaditoKarma" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.5 3.5 2.8 10.7c-1 .4-1 1.1-.2 1.3l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8L22.9 5c.3-1.3-.5-1.9-1.4-1.5zM8.6 13.2l9.8-6.2c.5-.3.9-.1.5.2l-8.1 7.3-.3 3.3-1.9-4.6z"/></svg><span>Telegram</span></a>
-  <a class="f-wa" href="https://wa.me/51933940275?text=Hola%20Mercadito%20Peru" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.4-.2-2.8.7.8-2.7-.3-.4A8 8 0 0 1 12 4zM8.6 7.5c-.2 0-.5.1-.7.4-.4.5-.9 1.2-.6 2.2.6 1.9 2.2 3.8 4.3 4.9 1.2.6 2.2.7 3 .4.7-.3 1.1-.9 1.2-1.4.1-.3 0-.5-.2-.6l-1.7-.8c-.2-.1-.4-.1-.5.1l-.7.9c-.1.1-.3.2-.5.1-1.1-.5-2-1.3-2.6-2.4-.1-.2-.1-.4 0-.5l.5-.6c.1-.2.2-.4.1-.6L9.1 7.7c-.1-.2-.3-.2-.5-.2z"/></svg><span>WhatsApp</span></a>
+  <a class="f-gr" href="https://t.me/MercaditoKarma" target="_blank" rel="noopener" aria-label="Unirse al grupo">
+    <span>Unirse al grupo</span>
+    <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+  </a>
+  <a class="f-tg" href="https://t.me/MercaditoKarma" target="_blank" rel="noopener" aria-label="Telegram">
+    <span>Telegram</span>
+    <svg viewBox="0 0 24 24"><path d="M21.5 3.5 2.8 10.7c-1 .4-1 1.1-.2 1.3l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8L22.9 5c.3-1.3-.5-1.9-1.4-1.5zM8.6 13.2l9.8-6.2c.5-.3.9-.1.5.2l-8.1 7.3-.3 3.3-1.9-4.6z"/></svg>
+  </a>
+  <a class="f-wa" href="https://wa.me/51933940275?text=Hola%20Mercadito%20Peru" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <span>WhatsApp</span>
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.4-.2-2.8.7.8-2.7-.3-.4A8 8 0 0 1 12 4zM8.6 7.5c-.2 0-.5.1-.7.4-.4.5-.9 1.2-.6 2.2.6 1.9 2.2 3.8 4.3 4.9 1.2.6 2.2.7 3 .4.7-.3 1.1-.9 1.2-1.4.1-.3 0-.5-.2-.6l-1.7-.8c-.2-.1-.4-.1-.5.1l-.7.9c-.1.1-.3.2-.5.1-1.1-.5-2-1.3-2.6-2.4-.1-.2-.1-.4 0-.5l.5-.6c.1-.2.2-.4.1-.6L9.1 7.7c-.1-.2-.3-.2-.5-.2z"/></svg>
+  </a>
 </nav>
 <div id="aviso" role="status"></div>
 
 <script>
-const TEL_TIENDA = "51933940275";
+// Número de WhatsApp del dueño de la página (si deseas cambiarlo, edita esta línea)
+const TEL_DUENO = "51933940275";
 const CATS = ["Ropa","Calzado","Tecnología","Accesorios","Comida","Hogar","Belleza","Artesanía","Otros"];
 const KEY = "mercadito_peru_v3";
 
@@ -857,13 +1048,13 @@ function aviso(t){
   const a = $("aviso");
   a.textContent = t;
   a.classList.add("on");
-  setTimeout(() => a.classList.remove("on"), 2600);
+  setTimeout(() => a.classList.remove("on"), 2800);
 }
 
 $("f-cat").innerHTML = CATS.map(c => `<option>${c}</option>`).join("");
 $("anio").textContent = new Date().getFullYear();
 
-const wa = (p, msg) => `https://wa.me/${p.tel ? "51" + p.tel : TEL_TIENDA}?text=${encodeURIComponent(msg)}`;
+const wa = (p, msg) => `https://wa.me/${p.tel ? "51" + p.tel : TEL_DUENO}?text=${encodeURIComponent(msg)}`;
 const msgDe = p => `Hola, vi "${p.nombre}" (S/ ${Number(p.precio).toFixed(2)}) en Mercadito Peru y me interesa.`;
 
 const fotoHTML = p => p.foto
@@ -883,10 +1074,10 @@ function pintar(){
     ).toLowerCase().includes(q)
   );
 
-  $("contador").textContent = lista.length + (lista.length === 1 ? " plantilla / producto disponible" : " plantillas / productos disponibles");
+  $("contador").textContent = lista.length + (lista.length === 1 ? " producto disponible" : " productos disponibles");
 
   if(!lista.length){
-    $("grid").innerHTML = `<div class="vacio">No encontramos resultados para tu búsqueda. Prueba con otra palabra o crea una nueva plantilla abajo.</div>`;
+    $("grid").innerHTML = `<div class="vacio">No encontramos resultados para tu búsqueda. Prueba con otra palabra o publica un nuevo producto abajo.</div>`;
     return;
   }
 
@@ -938,6 +1129,7 @@ function abrir(id){
 }
 
 let fotoData = "";
+let productoPendiente = null;
 
 function cargarParaEditar(id){
   const p = productos.find(x => x.id === Number(id));
@@ -965,7 +1157,7 @@ function cargarParaEditar(id){
 
   $("edit-nombre").textContent = p.nombre;
   $("edit-banner").classList.add("on");
-  $("btn-submit").textContent = "Guardar cambios de la plantilla";
+  $("btn-submit").textContent = "Guardar y continuar al pago QR (S/ 10.00)";
   $("vender").scrollIntoView({behavior: "smooth"});
 }
 
@@ -975,7 +1167,7 @@ function limpiarFormulario(){
   fotoData = "";
   $("prev").style.display = "none";
   $("edit-banner").classList.remove("on");
-  $("btn-submit").textContent = "Publicar producto en el catálogo";
+  $("btn-submit").textContent = "Continuar al pago QR (S/ 10.00)";
 }
 
 $("cancelar-edit").addEventListener("click", limpiarFormulario);
@@ -996,6 +1188,9 @@ $("grid").addEventListener("keydown", e => {
 
 $("cerrar").addEventListener("click", () => $("modal").close());
 $("modal").addEventListener("click", e => { if(e.target === $("modal")) $("modal").close(); });
+
+$("cerrar-pago").addEventListener("click", () => $("modal-pago").close());
+$("modal-pago").addEventListener("click", e => { if(e.target === $("modal-pago")) $("modal-pago").close(); });
 
 $("detalle").addEventListener("click", e => {
   const btnEdit = e.target.closest("[data-edit]");
@@ -1048,38 +1243,72 @@ $("f-foto").addEventListener("change", e => {
 $("form").addEventListener("submit", e => {
   e.preventDefault();
   const tel = $("f-tel").value.replace(/\D/g, "");
-  if(tel && tel.length !== 9){
-    aviso("El WhatsApp debe tener 9 dígitos");
+  if(tel.length !== 9){
+    aviso("Ingresa tu número de WhatsApp de 9 dígitos");
+    $("f-tel").focus();
     return;
   }
 
   const editId = Number($("f-id").value);
-  const datos = {
-    id: editId || Date.now(),
-    nombre: $("f-nombre").value.trim(),
-    precio: $("f-precio").value,
-    cat: $("f-cat").value,
-    cond: $("f-cond").value,
-    ubic: $("f-ubic").value.trim(),
-    corta: $("f-corta").value.trim(),
-    larga: $("f-larga").value.trim(),
-    vend: $("f-vend").value.trim(),
-    tel,
-    foto: fotoData
+  productoPendiente = {
+    editId,
+    datos: {
+      id: editId || Date.now(),
+      nombre: $("f-nombre").value.trim(),
+      precio: $("f-precio").value,
+      cat: $("f-cat").value,
+      cond: $("f-cond").value,
+      ubic: $("f-ubic").value.trim() || "Todo el Perú",
+      corta: $("f-corta").value.trim(),
+      larga: $("f-larga").value.trim(),
+      vend: $("f-vend").value.trim() || "Vendedor Mercadito",
+      tel,
+      foto: fotoData
+    }
   };
+
+  const d = productoPendiente.datos;
+  $("pago-resumen").innerHTML = `
+    <div><strong>Producto:</strong> ${esc(d.nombre)}</div>
+    <div><strong>Precio de venta:</strong> S/ ${Number(d.precio).toFixed(2)} · <strong>Cat:</strong> ${esc(d.cat)}</div>
+    <div><strong>Vendedor:</strong> ${esc(d.vend)} (${esc(d.tel)})</div>
+  `;
+
+  $("modal-pago").showModal();
+});
+
+$("btn-confirmar-wa").addEventListener("click", () => {
+  if(!productoPendiente) return;
+  const { editId, datos } = productoPendiente;
 
   if(editId){
     const idx = productos.findIndex(p => p.id === editId);
     if(idx !== -1) productos[idx] = datos;
-    aviso("Plantilla actualizada correctamente");
   } else {
     productos.unshift(datos);
-    aviso("Producto publicado en el catálogo");
   }
 
   guardar();
   limpiarFormulario();
   pintar();
+  $("modal-pago").close();
+
+  const mensajeDueno =
+    `Hola Mercadito Peru, acabo de realizar el pago de S/ 10.00 por QR para publicar mi producto:\n\n` +
+    `• Producto: ${datos.nombre}\n` +
+    `• Precio: S/ ${Number(datos.precio).toFixed(2)}\n` +
+    `• Categoría: ${datos.cat} (${datos.cond})\n` +
+    `• Ubicación: ${datos.ubic}\n` +
+    `• Vendedor: ${datos.vend}\n` +
+    `• Mi WhatsApp: ${datos.tel}\n` +
+    `• Detalle: ${datos.corta || datos.larga || "Sin descripción adicional"}\n\n` +
+    `Adjunto mi captura de pago de S/ 10.00 y la foto del producto.`;
+
+  const urlWa = `https://wa.me/${TEL_DUENO}?text=${encodeURIComponent(mensajeDueno)}`;
+  window.open(urlWa, "_blank", "noopener");
+
+  aviso("¡Listo! Redirigiendo al WhatsApp del dueño...");
+  productoPendiente = null;
   $("productos").scrollIntoView({behavior: "smooth"});
 });
 
