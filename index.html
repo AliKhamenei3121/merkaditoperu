@@ -120,7 +120,7 @@ header{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:8px;
+  gap:9px;
   font:700 .92rem 'Plus Jakarta Sans',sans-serif;
   padding:13px 26px;
   border:1px solid rgba(255,255,255,0.14);
@@ -138,37 +138,37 @@ header{
   filter:brightness(1.08);
 }
 .btn.wa{
-  background:linear-gradient(135deg, #16A34A 0%, #14532D 100%);
-  box-shadow:0 8px 22px rgba(22, 163, 74, 0.35);
+  background:linear-gradient(135deg, #22C55E 0%, #15803D 100%);
+  box-shadow:0 8px 22px rgba(34, 197, 94, 0.35);
 }
 .btn.wa:hover{
-  box-shadow:0 12px 28px rgba(22, 163, 74, 0.5);
+  box-shadow:0 12px 28px rgba(34, 197, 94, 0.52);
 }
 .btn.tg{
-  background:linear-gradient(135deg, #0284C7 0%, #0C4A6E 100%);
-  box-shadow:0 8px 22px rgba(2, 132, 199, 0.35);
+  background:linear-gradient(135deg, #38BDF8 0%, #0284C7 100%);
+  box-shadow:0 8px 22px rgba(56, 189, 248, 0.35);
 }
 .btn.tg:hover{
-  box-shadow:0 12px 28px rgba(2, 132, 199, 0.5);
+  box-shadow:0 12px 28px rgba(56, 189, 248, 0.52);
 }
 .btn.sec{
-  background:rgba(255,255,255,0.04);
+  background:rgba(255,255,255,0.05);
   color:var(--silver);
   border:1px solid var(--border-strong);
   box-shadow:none;
 }
 .btn.sec:hover{
-  background:rgba(255,255,255,0.1);
+  background:rgba(255,255,255,0.12);
   border-color:#fff;
   color:#fff;
 }
 .btn.chico{
-  padding:9px 16px;
-  font-size:.84rem;
+  padding:10px 16px;
+  font-size:.85rem;
   border-radius:11px;
 }
 
-/* Pantalla Principal (Hero monocromático + rojo sangre) */
+/* Pantalla Principal (Hero) */
 .hero{
   position:relative;
   overflow:hidden;
@@ -348,7 +348,7 @@ input:focus,select:focus,textarea:focus{
   outline:none;
 }
 
-/* Catálogo de Productos - Diseño de cuadros mejorado y sin precios */
+/* Catálogo de Productos - Sin lápiz y con 2 botones simétricos */
 .grid{
   display:grid;
   grid-template-columns:repeat(4, 1fr);
@@ -475,25 +475,9 @@ input:focus,select:focus,textarea:focus{
 }
 .acts{
   display:grid;
-  grid-template-columns:1fr 1.2fr auto;
-  gap:8px;
+  grid-template-columns:1fr 1.25fr;
+  gap:10px;
   margin-top:4px;
-}
-.btn-edit{
-  padding:9px 12px;
-  border-radius:11px;
-  border:1px solid var(--border-strong);
-  background:rgba(255,255,255,0.04);
-  color:var(--text-soft);
-  font-weight:700;
-  font-size:.82rem;
-  cursor:pointer;
-  transition:all .15s;
-}
-.btn-edit:hover{
-  border-color:#fff;
-  background:rgba(255,255,255,0.12);
-  color:#fff;
 }
 .vacio{
   grid-column:1/-1;
@@ -593,7 +577,7 @@ dialog::backdrop{background:rgba(4, 4, 6, 0.85);backdrop-filter:blur(6px)}
 .cerrar:hover{background:var(--primary)}
 @media(max-width:640px){.det{grid-template-columns:1fr}.det .foto{min-height:240px;border-right:0;border-bottom:1px solid var(--border)}}
 
-/* Publicar Producto - Cuadros y colores mejorados */
+/* Publicar Producto */
 .vender{
   background:var(--bg-elevated);
   border-top:1px solid var(--border);
@@ -664,20 +648,6 @@ form{
 form .full{grid-column:1/-1}
 label{display:grid;gap:7px;font-weight:700;font-size:.86rem;color:var(--silver)}
 .prev{display:none;width:100%;max-height:200px;object-fit:cover;border-radius:14px;border:1px solid var(--border-strong)}
-.edit-banner{
-  display:none;
-  grid-column:1/-1;
-  background:rgba(225, 29, 72, 0.14);
-  border:1px solid var(--primary);
-  color:#FDA4AF;
-  padding:12px 16px;
-  border-radius:12px;
-  font-weight:700;
-  font-size:.9rem;
-  justify-content:space-between;
-  align-items:center;
-}
-.edit-banner.on{display:flex}
 @media(max-width:560px){form{grid-template-columns:1fr;padding:20px}}
 
 /* Comunidad */
@@ -700,12 +670,12 @@ label{display:grid;gap:7px;font-weight:700;font-size:.86rem;color:var(--silver)}
 .comu p{max-width:36rem;margin:12px auto 28px;font-weight:500;color:var(--text-soft)}
 .comu .acc{justify-content:center}
 
-/* Tu Sección: Team Lazarus | Store - Diseño Renovado al 100% con fondo r1.jpg */
+/* Tu Sección: Team Lazarus | Store - Nuevo diseño VIP con botones interactivos */
 .lazarus-sec{
   position:relative;
   overflow:hidden;
   color:#fff;
-  padding:100px 0;
+  padding:110px 0;
   border-top:1px solid var(--border-strong);
 }
 .lazarus-bg{
@@ -715,57 +685,84 @@ label{display:grid;gap:7px;font-weight:700;font-size:.86rem;color:var(--silver)}
   height:100%;
   object-fit:cover;
   z-index:0;
-  filter:grayscale(25%) brightness(0.42) contrast(1.1);
+  filter:grayscale(20%) brightness(0.42) contrast(1.12);
 }
 .lazarus-sec::after{
   content:"";
   position:absolute;
   inset:0;
   background:
-    radial-gradient(circle at 20% 50%, rgba(225, 29, 72, 0.22) 0%, transparent 55%),
-    linear-gradient(180deg, rgba(8, 8, 10, 0.7) 0%, rgba(8, 8, 10, 0.92) 100%);
+    radial-gradient(circle at 50% 45%, rgba(225, 29, 72, 0.25) 0%, transparent 62%),
+    linear-gradient(180deg, rgba(8, 8, 10, 0.68) 0%, rgba(8, 8, 10, 0.94) 100%);
   z-index:1;
 }
-.lazarus-grid{
-  max-width:1040px;
+.lazarus-shell{
+  max-width:860px;
   margin:0 auto;
-  display:grid;
-  grid-template-columns:1.15fr 0.85fr;
-  gap:32px;
-  background:rgba(16, 16, 22, 0.76);
-  backdrop-filter:blur(22px);
+  position:relative;
+  background:linear-gradient(180deg, rgba(20, 20, 27, 0.78) 0%, rgba(11, 11, 15, 0.88) 100%);
+  backdrop-filter:blur(24px);
   border:1px solid rgba(255, 255, 255, 0.16);
-  border-radius:28px;
-  padding:46px;
-  box-shadow:0 30px 75px rgba(0, 0, 0, 0.85);
+  border-radius:32px;
+  padding:52px 42px;
+  text-align:center;
+  box-shadow:0 32px 80px rgba(0, 0, 0, 0.9), 0 0 40px rgba(225, 29, 72, 0.14);
 }
-@media(max-width:860px){
-  .lazarus-grid{grid-template-columns:1fr;padding:30px 22px}
+.lazarus-shell::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:46%;
+  height:3px;
+  background:linear-gradient(90deg, transparent, var(--primary), #fff, var(--primary), transparent);
+  border-radius:999px;
 }
-.lazarus-left{
+.lazarus-top{
   display:flex;
   flex-direction:column;
-  justify-content:center;
-  align-items:flex-start;
-  text-align:left;
+  align-items:center;
+  gap:14px;
+  margin-bottom:20px;
 }
 .lazarus-brand{
   display:inline-flex;
   align-items:center;
   gap:10px;
-  font-size:clamp(1.45rem, 3.2vw, 2.05rem);
+  font-size:clamp(1.65rem, 3.8vw, 2.4rem);
   color:#fff;
-  background:rgba(225, 29, 72, 0.18);
-  border:1px solid rgba(225, 29, 72, 0.5);
-  padding:8px 22px;
-  border-radius:14px;
-  margin-bottom:20px;
-  box-shadow:0 8px 24px rgba(225, 29, 72, 0.25);
+  background:linear-gradient(135deg, rgba(225, 29, 72, 0.22), rgba(255, 255, 255, 0.04));
+  border:1px solid rgba(225, 29, 72, 0.55);
+  padding:10px 30px;
+  border-radius:999px;
+  box-shadow:0 10px 28px rgba(225, 29, 72, 0.28);
 }
-.lazarus-left h2{
-  font-size:clamp(2rem, 4.2vw, 2.9rem);
+.lazarus-status{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:.78rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:#4ADE80;
+  background:rgba(34, 197, 94, 0.12);
+  border:1px solid rgba(34, 197, 94, 0.35);
+  padding:5px 14px;
+  border-radius:999px;
+}
+.lazarus-status .dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#22C55E;
+  box-shadow:0 0 10px #22C55E;
+}
+.lazarus-shell h2{
+  font-size:clamp(2.15rem, 4.8vw, 3.25rem);
   font-weight:900;
-  line-height:1.1;
+  line-height:1.08;
   color:#fff;
   margin-bottom:10px;
 }
@@ -777,65 +774,70 @@ label{display:grid;gap:7px;font-weight:700;font-size:.86rem;color:var(--silver)}
 }
 .lazarus-desc{
   color:var(--text-soft);
-  font-size:.96rem;
-  margin-bottom:26px;
+  font-size:1rem;
+  max-width:600px;
+  margin:0 auto 32px;
 }
-.lazarus-right{
+.lazarus-btns{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:16px;
+  max-width:600px;
+  margin:0 auto 28px;
+}
+@media(max-width:600px){
+  .lazarus-shell{padding:36px 20px}
+  .lazarus-btns{grid-template-columns:1fr}
+}
+.lz-btn{
   display:flex;
-  flex-direction:column;
+  align-items:center;
   justify-content:center;
-  gap:14px;
-  background:rgba(8, 8, 10, 0.65);
-  border:1px solid var(--border-strong);
-  border-radius:22px;
-  padding:26px;
-}
-.lazarus-right-title{
-  font-size:.85rem;
-  font-weight:800;
-  text-transform:uppercase;
-  letter-spacing:.08em;
-  color:var(--silver);
-  margin-bottom:4px;
-}
-.lazarus-card{
-  background:rgba(255, 255, 255, 0.04);
-  border:1px solid var(--border-strong);
-  border-radius:14px;
-  padding:14px 16px;
-  transition:transform .2s, border-color .2s, background .2s;
-}
-.lazarus-card:hover{
-  transform:translateX(4px);
-  background:rgba(255, 255, 255, 0.09);
-  border-color:var(--primary);
-}
-.lazarus-card small{
-  display:block;
-  color:var(--muted);
-  font-weight:700;
-  font-size:.75rem;
-  text-transform:uppercase;
-  letter-spacing:.05em;
-}
-.lazarus-card a{
-  display:block;
+  gap:12px;
+  padding:16px 22px;
+  border-radius:16px;
+  text-decoration:none;
   color:#fff;
   font-weight:800;
-  font-size:.96rem;
-  text-decoration:none;
-  margin-top:3px;
-  word-break:break-all;
+  font-size:.98rem;
+  border:1px solid rgba(255,255,255,0.18);
+  transition:transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s, filter .2s;
 }
-.lazarus-card a:hover{color:#FB7185}
+.lz-btn:hover{
+  transform:translateY(-3px);
+  filter:brightness(1.08);
+}
+.lz-btn svg{width:24px;height:24px;fill:#fff;flex-shrink:0}
+.lz-btn-text{display:flex;flex-direction:column;align-items:flex-start;text-align:left;line-height:1.2}
+.lz-btn-text small{font-size:.72rem;font-weight:700;opacity:.85;text-transform:uppercase;letter-spacing:.05em}
+.lz-btn.wa{
+  background:linear-gradient(135deg, #22C55E 0%, #15803D 100%);
+  box-shadow:0 12px 28px rgba(34, 197, 94, 0.35);
+}
+.lz-btn.wa:hover{box-shadow:0 16px 34px rgba(34, 197, 94, 0.55)}
+.lz-btn.tg{
+  background:linear-gradient(135deg, #38BDF8 0%, #0284C7 100%);
+  box-shadow:0 12px 28px rgba(56, 189, 248, 0.35);
+}
+.lz-btn.tg:hover{box-shadow:0 16px 34px rgba(56, 189, 248, 0.55)}
+.lz-btn.web{
+  grid-column:1/-1;
+  background:linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  box-shadow:0 12px 28px var(--primary-glow);
+}
+.lz-btn.web:hover{box-shadow:0 16px 34px rgba(225, 29, 72, 0.55)}
+.lz-btn.web .lz-btn-text{align-items:center;text-align:center}
+
 .lazarus-warn{
-  background:rgba(225, 29, 72, 0.1);
-  border:1px solid rgba(225, 29, 72, 0.35);
+  background:rgba(225, 29, 72, 0.12);
+  border:1px solid rgba(225, 29, 72, 0.38);
   color:#FDA4AF;
-  font-size:.8rem;
+  font-size:.84rem;
   font-weight:600;
-  padding:12px 14px;
-  border-radius:12px;
+  padding:14px 20px;
+  border-radius:16px;
+  max-width:600px;
+  margin:0 auto;
   line-height:1.45;
 }
 
@@ -988,7 +990,7 @@ footer a:hover{color:var(--primary)}
   <div class="wrap">
     <div>
       <h2>Publica tu Producto</h2>
-      <p style="font-weight:500;color:var(--text-soft)">Rellena el formulario con los datos de tu producto (o edita uno existente). Al finalizar, realiza el pago de <strong>S/ 10.00</strong> con nuestro QR y los datos llegarán directo al WhatsApp del dueño para activar tu anuncio.</p>
+      <p style="font-weight:500;color:var(--text-soft)">Rellena el formulario con los datos de tu producto. Al finalizar, realiza el pago de <strong>S/ 10.00</strong> con nuestro QR y los datos llegarán directo al WhatsApp del dueño para activar tu anuncio.</p>
       <div class="tarifa-card">
         <div class="t-info">
           <small>Tarifa única de publicación</small>
@@ -1007,11 +1009,6 @@ footer a:hover{color:var(--primary)}
       </div>
     </div>
     <form id="form">
-      <div class="edit-banner" id="edit-banner">
-        <span>✏️ Editando producto: <strong id="edit-nombre"></strong></span>
-        <button type="button" id="cancelar-edit" style="background:none;border:0;color:#fff;font-weight:800;cursor:pointer;text-decoration:underline">Cancelar</button>
-      </div>
-      <input type="hidden" id="f-id">
       <label class="full">Nombre del producto<input id="f-nombre" required maxlength="60" placeholder="Ej. Bot Spam Karma / Servicio Digital"></label>
       <label>Categoría<select id="f-cat" required></select></label>
       <label>Estado<select id="f-cond"><option>Nuevo</option><option>Activo</option><option>Oferta</option><option>A pedido</option></select></label>
@@ -1037,35 +1034,47 @@ footer a:hover{color:var(--primary)}
   </div>
 </section>
 
-<!-- Tu Sección Rediseñada al 100%: Team Lazarus | Store con fondo r1.jpg -->
+<!-- Tu Sección Rediseñada con botones directos y fondo r1.jpg -->
 <section class="lazarus-sec" id="lazarus">
   <img class="lazarus-bg" src="r1.jpg" alt="Fondo Team Lazarus" onerror="this.style.display='none'">
   <div class="wrap">
-    <div class="lazarus-grid">
-      <div class="lazarus-left">
+    <div class="lazarus-shell">
+      <div class="lazarus-top">
         <div class="lazarus-brand">𝕿𝖊𝖆𝖒 𝕷𝖆𝖟𝖆𝖗𝖚𝖘 | 𝕾𝖙𝖔𝖗𝖊</div>
-        <h2>¿Tienes ideas y quieres volverlas realidad?</h2>
-        <p class="lazarus-sub">Escríbeme</p>
-        <p class="lazarus-desc">Desarrollo de páginas web, tiendas online, bots personalizados y proyectos digitales a medida. Comunícate directo conmigo y hagamos realidad tu proyecto.</p>
-        <div class="acc" style="justify-content:flex-start">
-          <a class="btn wa" href="https://wa.me/51912006214?text=Hola%20Team%20Lazarus,%20tengo%20una%20idea%20y%20quiero%20volverla%20realidad" target="_blank" rel="noopener">Escríbeme a mi WhatsApp</a>
-          <a class="btn sec" href="https://t.me/r1_lazarus" target="_blank" rel="noopener">Telegram</a>
-        </div>
+        <span class="lazarus-status"><span class="dot"></span> Disponible para proyectos</span>
       </div>
 
-      <div class="lazarus-right">
-        <div class="lazarus-right-title">📢 Contactos oficiales verificados</div>
-        <div class="lazarus-card">
-          <small>💬 WhatsApp Directo</small>
-          <a href="https://wa.me/51912006214" target="_blank" rel="noopener">wa.me/51912006214</a>
-        </div>
-        <div class="lazarus-card">
-          <small>✈️ Telegram Oficial</small>
-          <a href="https://t.me/r1_lazarus" target="_blank" rel="noopener">t.me/r1_lazarus</a>
-        </div>
-        <div class="lazarus-warn">
-          ⚠️ <strong>No nos hacemos responsables</strong> por tratos realizados con otras cuentas o números. Verifica siempre que sea uno de los contactos oficiales de arriba.
-        </div>
+      <h2>¿Tienes ideas y quieres volverlas realidad?</h2>
+      <p class="lazarus-sub">Escríbeme</p>
+      <p class="lazarus-desc">📢 <strong>Contactos oficiales:</strong> Para consultas, pedidos, desarrollo de páginas web, bots personalizados y soporte, comunícate directamente por nuestros botones verificados:</p>
+
+      <div class="lazarus-btns">
+        <a class="lz-btn wa" href="https://wa.me/51912006214?text=Hola%20Team%20Lazarus,%20tengo%20una%20idea%20y%20quiero%20volverla%20realidad" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.4-.2-2.8.7.8-2.7-.3-.4A8 8 0 0 1 12 4zM8.6 7.5c-.2 0-.5.1-.7.4-.4.5-.9 1.2-.6 2.2.6 1.9 2.2 3.8 4.3 4.9 1.2.6 2.2.7 3 .4.7-.3 1.1-.9 1.2-1.4.1-.3 0-.5-.2-.6l-1.7-.8c-.2-.1-.4-.1-.5.1l-.7.9c-.1.1-.3.2-.5.1-1.1-.5-2-1.3-2.6-2.4-.1-.2-.1-.4 0-.5l.5-.6c.1-.2.2-.4.1-.6L9.1 7.7c-.1-.2-.3-.2-.5-.2z"/></svg>
+          <span class="lz-btn-text">
+            <small>WhatsApp Oficial</small>
+            <span>Escríbeme a mi WhatsApp</span>
+          </span>
+        </a>
+
+        <a class="lz-btn tg" href="https://t.me/r1_lazarus" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M21.5 3.5 2.8 10.7c-1 .4-1 1.1-.2 1.3l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8L22.9 5c.3-1.3-.5-1.9-1.4-1.5zM8.6 13.2l9.8-6.2c.5-.3.9-.1.5.2l-8.1 7.3-.3 3.3-1.9-4.6z"/></svg>
+          <span class="lz-btn-text">
+            <small>Telegram Oficial</small>
+            <span>Contactar por Telegram</span>
+          </span>
+        </a>
+
+        <a class="lz-btn web" href="https://wa.me/51912006214?text=Hola%20Team%20Lazarus,%20quiero%20cotizar%20una%20p%C3%A1gina%20web%20o%20bot" target="_blank" rel="noopener">
+          <span class="lz-btn-text">
+            <small>Desarrollo Web & Bots a Medida</small>
+            <span>Cotizar mi proyecto ahora</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="lazarus-warn">
+        ⚠️ <strong>No nos hacemos responsables</strong> por tratos realizados con otras cuentas o números. Verifica siempre que sea uno de los contactos oficiales de arriba.
       </div>
     </div>
   </div>
@@ -1105,7 +1114,7 @@ footer a:hover{color:var(--primary)}
   </div>
 </dialog>
 
-<!-- Botones flotantes rediseñados (solo Telegram y WhatsApp, sin estrella) -->
+<!-- Botones flotantes rediseñados (solo Telegram y WhatsApp) -->
 <nav class="flot" aria-label="Contacto rápido">
   <a class="f-tg" href="https://t.me/MercaditoKarma" target="_blank" rel="noopener" aria-label="Telegram">
     <span>Telegram</span>
@@ -1121,7 +1130,7 @@ footer a:hover{color:var(--primary)}
 <script>
 const TEL_DUENO = "51933940275";
 const CATS = ["Destacados","Bots","Servicios","Cuentas","Dominios","SMS","Otros"];
-const KEY = "merkadito_karma_v5";
+const KEY = "merkadito_karma_v6";
 
 const plantillasIniciales = [
   {
@@ -1276,7 +1285,6 @@ function pintar(){
         <div class="acts">
           <button class="btn sec chico" data-ver="${p.id}">Ver</button>
           <a class="btn chico" target="_blank" rel="noopener" href="${wa(p, msgDe(p))}">Comprar</a>
-          <button class="btn-edit" data-edit="${p.id}" title="Editar este producto">✏️</button>
         </div>
       </div>
     </article>`).join("");
@@ -1296,10 +1304,7 @@ function abrir(id){
         <dt>Cobertura</dt><dd>${esc(p.ubic || "Todo el Perú")}</dd>
       </dl>
       <a class="btn" target="_blank" rel="noopener" href="${wa(p, msgDe(p))}">Consultar por WhatsApp</a>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto">
-        <button class="btn sec chico" data-edit="${p.id}">✏️ Editar producto</button>
-        <button class="btn sec chico" data-del="${p.id}" style="color:#FB7185;border-color:rgba(225,29,72,0.4)">Eliminar</button>
-      </div>
+      <button class="btn sec chico" data-del="${p.id}" style="margin-top:auto;color:#FB7185;border-color:rgba(225,29,72,0.4)">Eliminar producto</button>
     </div></div>`;
   $("modal").showModal();
 }
@@ -1307,49 +1312,15 @@ function abrir(id){
 let fotoData = "";
 let productoPendiente = null;
 
-function cargarParaEditar(id){
-  const p = productos.find(x => x.id === Number(id));
-  if(!p) return;
-  if($("modal").open) $("modal").close();
-
-  $("f-id").value = p.id;
-  $("f-nombre").value = p.nombre;
-  $("f-cat").value = CATS.includes(p.cat) ? p.cat : CATS[0];
-  $("f-cond").value = p.cond || "Nuevo";
-  $("f-ubic").value = p.ubic || "";
-  $("f-vend").value = p.vend || "";
-  $("f-tel").value = p.tel || "";
-
-  fotoData = p.foto || "";
-  if(fotoData){
-    $("prev").src = fotoData;
-    $("prev").style.display = "block";
-  } else {
-    $("prev").style.display = "none";
-  }
-
-  $("edit-nombre").textContent = p.nombre;
-  $("edit-banner").classList.add("on");
-  $("btn-submit").textContent = "Guardar y continuar al pago QR (S/ 10.00)";
-  $("vender").scrollIntoView({behavior: "smooth"});
-}
-
 function limpiarFormulario(){
   $("form").reset();
-  $("f-id").value = "";
   fotoData = "";
   $("prev").style.display = "none";
-  $("edit-banner").classList.remove("on");
-  $("btn-submit").textContent = "Continuar al pago QR (S/ 10.00)";
 }
-
-$("cancelar-edit").addEventListener("click", limpiarFormulario);
 
 $("grid").addEventListener("click", e => {
   const btnVer = e.target.closest("[data-ver]");
   if(btnVer) abrir(btnVer.dataset.ver);
-  const btnEdit = e.target.closest("[data-edit]");
-  if(btnEdit) cargarParaEditar(btnEdit.dataset.edit);
 });
 
 $("grid").addEventListener("keydown", e => {
@@ -1366,11 +1337,6 @@ $("cerrar-pago").addEventListener("click", () => $("modal-pago").close());
 $("modal-pago").addEventListener("click", e => { if(e.target === $("modal-pago")) $("modal-pago").close(); });
 
 $("detalle").addEventListener("click", e => {
-  const btnEdit = e.target.closest("[data-edit]");
-  if(btnEdit){
-    cargarParaEditar(btnEdit.dataset.edit);
-    return;
-  }
   const b = e.target.closest("[data-del]");
   if(!b) return;
   if(!confirm("¿Eliminar este producto del catálogo?")) return;
@@ -1422,11 +1388,9 @@ $("form").addEventListener("submit", e => {
     return;
   }
 
-  const editId = Number($("f-id").value);
   productoPendiente = {
-    editId,
     datos: {
-      id: editId || Date.now(),
+      id: Date.now(),
       nombre: $("f-nombre").value.trim(),
       cat: $("f-cat").value,
       cond: $("f-cond").value,
@@ -1449,15 +1413,9 @@ $("form").addEventListener("submit", e => {
 
 $("btn-confirmar-wa").addEventListener("click", () => {
   if(!productoPendiente) return;
-  const { editId, datos } = productoPendiente;
+  const { datos } = productoPendiente;
 
-  if(editId){
-    const idx = productos.findIndex(p => p.id === editId);
-    if(idx !== -1) productos[idx] = datos;
-  } else {
-    productos.unshift(datos);
-  }
-
+  productos.unshift(datos);
   guardar();
   limpiarFormulario();
   pintar();
