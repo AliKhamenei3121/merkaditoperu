@@ -46,28 +46,35 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--primary);outline-offset:3px}
 .wrap{max-width:1220px;margin:0 auto;padding:0 22px;position:relative}
 
-/* Cabecera */
+/* Cabecera de extremo a extremo */
 header{
   position:sticky;
   top:0;
   z-index:30;
-  background:rgba(255,255,255,0.92);
+  background:rgba(255,255,255,0.95);
   backdrop-filter:blur(12px);
   border-bottom:1px solid var(--border);
   box-shadow:var(--shadow-sm);
+  width:100%;
 }
 .nav{
   display:flex;
   align-items:center;
-  gap:28px;
+  justify-content:space-between;
+  width:100%;
+  padding:0 28px;
   height:76px;
+}
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:28px;
 }
 .logo{
   display:inline-flex;
   align-items:center;
   gap:12px;
   text-decoration:none;
-  margin-right:auto;
 }
 .logo img{
   width:46px;
@@ -93,7 +100,11 @@ header{
   transition:color .2s;
 }
 .nav a.l:hover{color:var(--primary)}
-@media(max-width:760px){.nav a.l{display:none}}
+@media(max-width:860px){
+  .nav{padding:0 16px}
+  .nav a.l{display:none}
+  .nav-links{gap:12px}
+}
 
 /* Botones generales */
 .btn{
@@ -124,6 +135,13 @@ header{
 .btn.wa:hover{
   box-shadow:0 12px 26px rgba(22,163,74,0.42);
 }
+.btn.tg{
+  background:linear-gradient(135deg,#38BDF8,#0284C7);
+  box-shadow:0 8px 20px rgba(2,132,199,0.32);
+}
+.btn.tg:hover{
+  box-shadow:0 12px 26px rgba(2,132,199,0.42);
+}
 .btn.sec{
   background:var(--surface);
   color:var(--navy);
@@ -136,11 +154,11 @@ header{
   box-shadow:var(--shadow-md);
 }
 .btn.chico{
-  padding:10px 18px;
+  padding:10px 20px;
   font-size:.88rem;
 }
 
-/* Pantalla Principal (Hero con imagen putita.jpg de fondo y diseño mejorado) */
+/* Pantalla Principal (Hero con imagen putita.jpg de fondo) */
 .hero{
   background:
     linear-gradient(180deg, rgba(9, 13, 22, 0.72) 0%, rgba(15, 23, 42, 0.86) 65%, rgba(9, 13, 22, 0.96) 100%),
@@ -668,6 +686,110 @@ textarea{min-height:92px;resize:vertical}
 .comu p{max-width:36rem;margin:12px auto 28px;font-weight:500;color:#CBD5E1}
 .comu .acc{justify-content:center}
 
+/* Nuevo Apartado: Team Lazarus | Store con fondo r1.jpg */
+.lazarus-sec{
+  background:
+    linear-gradient(180deg, rgba(8, 10, 18, 0.80) 0%, rgba(15, 23, 42, 0.88) 50%, rgba(8, 10, 18, 0.95) 100%),
+    url('r1.jpg') center center / cover no-repeat;
+  color:#fff;
+  padding:88px 0;
+  position:relative;
+  border-top:2px solid rgba(225,29,72,0.45);
+}
+.lazarus-box{
+  max-width:740px;
+  margin:0 auto;
+  background:rgba(15, 23, 42, 0.72);
+  backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,0.16);
+  border-radius:28px;
+  padding:44px 36px;
+  text-align:center;
+  box-shadow:0 24px 60px rgba(0,0,0,0.65);
+}
+.lazarus-brand{
+  display:inline-block;
+  font-size:clamp(1.6rem, 4vw, 2.35rem);
+  color:#fff;
+  background:rgba(225,29,72,0.16);
+  border:1px solid rgba(225,29,72,0.45);
+  padding:8px 24px;
+  border-radius:999px;
+  margin-bottom:20px;
+  text-shadow:0 2px 12px rgba(225,29,72,0.5);
+}
+.lazarus-box h2{
+  font-size:clamp(2rem, 4.8vw, 3.1rem);
+  font-weight:900;
+  line-height:1.1;
+  color:#fff;
+  margin-bottom:10px;
+}
+.lazarus-sub{
+  font-size:1.3rem;
+  font-weight:800;
+  color:#FBBF24;
+  margin-bottom:14px;
+}
+.lazarus-desc{
+  color:#CBD5E1;
+  font-size:.98rem;
+  max-width:540px;
+  margin:0 auto 28px;
+}
+.lazarus-contacts{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  max-width:520px;
+  margin:0 auto 24px;
+}
+@media(max-width:560px){
+  .lazarus-box{padding:32px 20px}
+  .lazarus-contacts{grid-template-columns:1fr}
+}
+.lazarus-card{
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.14);
+  border-radius:16px;
+  padding:14px 16px;
+  text-align:left;
+  transition:border-color .2s, background .2s;
+}
+.lazarus-card:hover{
+  background:rgba(255,255,255,0.11);
+  border-color:rgba(255,255,255,0.32);
+}
+.lazarus-card small{
+  display:block;
+  color:#94A3B8;
+  font-weight:700;
+  font-size:.78rem;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+}
+.lazarus-card a{
+  display:block;
+  color:#fff;
+  font-weight:800;
+  font-size:.95rem;
+  text-decoration:none;
+  margin-top:3px;
+  word-break:break-all;
+}
+.lazarus-card a:hover{color:#FBBF24}
+.lazarus-warn{
+  background:rgba(245, 158, 11, 0.12);
+  border:1px solid rgba(245, 158, 11, 0.35);
+  color:#FDE68A;
+  font-size:.84rem;
+  font-weight:600;
+  padding:12px 16px;
+  border-radius:14px;
+  max-width:560px;
+  margin:24px auto 0;
+}
+
 footer{
   background:#090D16;
   color:#94A3B8;
@@ -681,7 +803,7 @@ footer .f-brand img{width:34px;height:34px;border-radius:50%;object-fit:cover;bo
 footer a{color:#fff;text-decoration:none;font-weight:700}
 footer a:hover{color:var(--primary)}
 
-/* Botones flotantes en círculo mejorados */
+/* Botones flotantes en círculo */
 .flot{
   position:fixed;
   right:20px;
@@ -759,16 +881,19 @@ footer a:hover{color:var(--primary)}
 <body>
 
 <header>
-  <div class="wrap nav">
+  <nav class="nav">
     <a class="logo" href="#">
       <img src="tiokamar.jpg" alt="Logo Mercadito Peru" onerror="this.style.display='none'">
       <span class="brand-title">Mercadito <span>Peru</span></span>
     </a>
-    <a class="l" href="#productos">Productos</a>
-    <a class="l" href="#vender">Publicar Producto</a>
-    <a class="l" href="#comunidad">Comunidad</a>
-    <a class="btn chico" href="https://wa.me/51933940275?text=Hola%20Mercadito%20Peru" target="_blank" rel="noopener">Contactar</a>
-  </div>
+    <div class="nav-links">
+      <a class="l" href="#productos">Productos</a>
+      <a class="l" href="#vender">Publicar Producto</a>
+      <a class="l" href="#comunidad">Comunidad</a>
+      <a class="l" href="#lazarus">Team Lazarus</a>
+      <a class="btn chico" href="https://wa.me/51933940275?text=Hola%20Mercadito%20Peru" target="_blank" rel="noopener">Contactar</a>
+    </div>
+  </nav>
 </header>
 
 <section class="hero">
@@ -861,13 +986,45 @@ footer a:hover{color:var(--primary)}
   </div>
 </section>
 
+<!-- Nuevo apartado Team Lazarus | Store con fondo r1.jpg -->
+<section class="lazarus-sec" id="lazarus">
+  <div class="wrap">
+    <div class="lazarus-box">
+      <div class="lazarus-brand">𝕿𝖊𝖆𝖒 𝕷𝖆𝖟𝖆𝖗𝖚𝖘 | 𝕾𝖙𝖔𝖗𝖊</div>
+      <h2>¿Tienes ideas y quieres volverlas realidad?</h2>
+      <p class="lazarus-sub">Escríbeme</p>
+      <p class="lazarus-desc">📢 <strong>Contactos oficiales:</strong> Para consultas, pedidos, desarrollo web, bots y soporte, comunícate únicamente por estos medios verificados:</p>
+      
+      <div class="lazarus-contacts">
+        <div class="lazarus-card">
+          <small>💬 WhatsApp Oficial</small>
+          <a href="https://wa.me/51912006214" target="_blank" rel="noopener">wa.me/51912006214</a>
+        </div>
+        <div class="lazarus-card">
+          <small>✈️ Telegram Oficial</small>
+          <a href="https://t.me/r1_lazarus" target="_blank" rel="noopener">t.me/r1_lazarus</a>
+        </div>
+      </div>
+
+      <div class="acc">
+        <a class="btn wa" href="https://wa.me/51912006214?text=Hola%20Team%20Lazarus,%20tengo%20una%20idea%20y%20quiero%20volverla%20realidad" target="_blank" rel="noopener">Escríbeme a mi WhatsApp</a>
+        <a class="btn tg" href="https://t.me/r1_lazarus" target="_blank" rel="noopener">Contactar por Telegram</a>
+      </div>
+
+      <div class="lazarus-warn">
+        ⚠️ <strong>No nos hacemos responsables</strong> por tratos realizados con otras cuentas o números. Verifica siempre que sea uno de los contactos oficiales de arriba.
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <span class="f-brand">
       <img src="tiokamar.jpg" alt="Mercadito Peru" onerror="this.style.display='none'">
-      <span>© <span id="anio"></span> Mercadito Peru</span>
+      <span>© <span id="anio"></span> Mercadito Peru · 𝕿𝖊𝖆𝖒 𝕷𝖆𝖟𝖆𝖗𝖚𝖘 | 𝕾𝖙𝖔𝖗𝖊</span>
     </span>
-    <span><a href="https://wa.me/51933940275" target="_blank" rel="noopener">WhatsApp Dueño: 933 940 275</a> · <a href="https://t.me/MercaditoKarma" target="_blank" rel="noopener">Telegram</a></span>
+    <span><a href="https://wa.me/51933940275" target="_blank" rel="noopener">WhatsApp Tienda: 933 940 275</a> · <a href="https://t.me/MercaditoKarma" target="_blank" rel="noopener">Telegram</a></span>
   </div>
 </footer>
 
@@ -913,7 +1070,6 @@ footer a:hover{color:var(--primary)}
 <div id="aviso" role="status"></div>
 
 <script>
-// Número de WhatsApp del dueño de la página (si deseas cambiarlo, edita esta línea)
 const TEL_DUENO = "51933940275";
 const CATS = ["Ropa","Calzado","Tecnología","Accesorios","Comida","Hogar","Belleza","Artesanía","Otros"];
 const KEY = "mercadito_peru_v3";
