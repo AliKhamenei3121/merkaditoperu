@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercadito Peru</title>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --celeste:#8FD0F5;
+  --celeste2:#C9EBFC;
+  --nube:#F8FCFF;
+  --rojo:#E3121B;
+  --rojo2:#B50D15;
+  --azul:#0B3558;
+  --gris:#4D6A82;
+  --borde:#CFE6F5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;background:var(--celeste2);color:var(--azul);line-height:1.55;font-size:17px;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:'Lilita One','Nunito',sans-serif;font-weight:400;letter-spacing:.01em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px;position:relative}
+
+/* Luces navideñas */
+.luces{height:26px;position:relative;background:var(--azul)}
+.luces::before,.luces::after{content:"";position:absolute;inset:0;background-repeat:repeat-x;background-size:90px 26px}
+.luces::before{background-image:radial-gradient(circle at 15px 13px,#ff3b3b 6px,transparent 7px),radial-gradient(circle at 60px 13px,#fff 6px,transparent 7px);animation:parp 1.6s steps(1) infinite}
+.luces::after{background-image:radial-gradient(circle at 37px 13px,#7fd1ff 6px,transparent 7px),radial-gradient(circle at 82px 13px,#ff3b3b 6px,transparent 7px);animation:parp 1.6s steps(1) infinite .8s}
+@keyframes parp{0%{opacity:1}50%{opacity:.25}}
+
+/* Cabecera */
+header{position:sticky;top:0;z-index:30;background:var(--nube);border-bottom:4px solid var(--rojo);box-shadow:0 4px 16px rgba(11,53,88,.12)}
+.nav{display:flex;align-items:center;gap:24px;height:70px}
+.logo{font-size:1.8rem;color:var(--rojo);text-decoration:none;margin-right:auto;text-shadow:2px 2px 0 var(--celeste)}
+.nav a.l{text-decoration:none;font-weight:700;color:var(--azul)}
+.nav a.l:hover{color:var(--rojo)}
+@media(max-width:760px){.nav a.l{display:none}}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:800 1rem 'Nunito',sans-serif;padding:13px 24px;border:0;border-radius:999px;cursor:pointer;text-decoration:none;color:#fff;background:var(--rojo);box-shadow:0 4px 0 var(--rojo2);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(2px);box-shadow:0 2px 0 var(--rojo2)}
+.btn.blanco{background:var(--nube);color:var(--rojo);box-shadow:0 4px 0 var(--borde)}
+.btn.chico{padding:10px 16px;font-size:.95rem}
+
+/* Portada */
+.hero{background:linear-gradient(180deg,var(--celeste) 0%,var(--celeste2) 100%);position:relative;overflow:hidden;padding:70px 0 120px}
+.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(3rem,8vw,6rem);color:var(--nube);line-height:.98;-webkit-text-stroke:3px var(--rojo);paint-order:stroke fill;text-shadow:0 6px 0 var(--rojo2),0 0 30px rgba(255,255,255,.8)}
+.hero h1 small{display:block;font-size:.42em;color:var(--rojo);-webkit-text-stroke:0;text-shadow:0 3px 0 var(--nube);margin-bottom:6px}
+.hero p.sub{font-size:1.2rem;font-weight:600;max-width:34rem;margin:26px 0 30px}
+.acc{display:flex;gap:14px;flex-wrap:wrap}
+.nubes{position:absolute;left:0;right:0;bottom:-2px;height:110px;background:
+ radial-gradient(circle at 8% 100%,var(--celeste2) 0 60px,transparent 61px),
+ radial-gradient(circle at 22% 100%,var(--celeste2) 0 80px,transparent 81px),
+ radial-gradient(circle at 40% 100%,var(--celeste2) 0 55px,transparent 56px),
+ radial-gradient(circle at 58% 100%,var(--celeste2) 0 85px,transparent 86px),
+ radial-gradient(circle at 76% 100%,var(--celeste2) 0 60px,transparent 61px),
+ radial-gradient(circle at 92% 100%,var(--celeste2) 0 80px,transparent 81px)}
+.contacto{background:var(--nube);border-radius:28px;padding:30px 28px;border:4px solid var(--rojo);box-shadow:0 10px 0 rgba(181,13,21,.25);position:relative}
+.contacto .gorro{position:absolute;top:-34px;right:22px;font-size:3.4rem;transform:rotate(14deg)}
+.contacto h2{font-size:1.7rem;color:var(--rojo);margin-bottom:16px}
+.dato{padding:14px 0;border-top:2px dashed var(--borde)}
+.dato small{display:block;color:var(--gris);font-weight:700;font-size:.9rem}
+.dato a{font-family:'Lilita One';font-size:1.7rem;text-decoration:none;color:var(--azul)}
+.dato a:hover{color:var(--rojo)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero{padding:50px 0 110px}}
+
+/* Nieve */
+#nieve{position:fixed;inset:0;pointer-events:none;z-index:25;overflow:hidden}
+#nieve span{position:absolute;top:-20px;color:#fff;text-shadow:0 0 4px rgba(11,53,88,.35);animation:cae linear infinite}
+@keyframes cae{to{transform:translateY(105vh) translateX(40px)}}
+
+/* Secciones */
+.seccion{padding:70px 0}
+.tit{text-align:center;margin-bottom:28px}
+.tit h2{font-size:clamp(2.2rem,5vw,3.4rem);color:var(--rojo);text-shadow:3px 3px 0 var(--nube)}
+.tit p{font-weight:600;color:var(--gris);margin-top:6px}
+
+/* Filtros */
+.buscador{max-width:560px;margin:0 auto 20px}
+input,select,textarea{font:600 1rem 'Nunito',sans-serif;color:var(--azul);background:var(--nube);border:3px solid var(--borde);border-radius:16px;padding:12px 16px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--rojo);outline:none}
+.chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:36px}
+.chip{font:800 .95rem 'Nunito';border:3px solid var(--nube);background:var(--nube);color:var(--azul);padding:8px 18px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--rojo)}
+.chip.on{background:var(--rojo);border-color:var(--rojo);color:#fff}
+
+/* Productos */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:26px}
+.prod{background:var(--nube);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;border:3px solid #fff;box-shadow:0 8px 0 rgba(11,53,88,.10);transition:transform .2s}
+.prod:hover{transform:translateY(-6px)}
+.foto{aspect-ratio:4/3;position:relative;background:linear-gradient(160deg,var(--celeste),var(--celeste2));display:grid;place-items:center;font-size:4.6rem;cursor:pointer;overflow:hidden}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.etq{position:absolute;left:12px;top:12px;background:var(--azul);color:#fff;font-weight:800;font-size:.8rem;padding:5px 12px;border-radius:999px}
+.cond{position:absolute;right:12px;top:12px;background:var(--nube);color:var(--rojo);font-weight:800;font-size:.8rem;padding:5px 12px;border-radius:999px}
+.precio{position:absolute;right:0;bottom:14px;background:var(--rojo);color:#fff;font-family:'Lilita One';font-size:1.5rem;padding:4px 18px 4px 22px;border-radius:999px 0 0 999px;box-shadow:0 3px 0 var(--rojo2)}
+.cuerpo{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cuerpo h3{font-size:1.4rem;line-height:1.15}
+.cuerpo p{color:var(--gris);font-weight:600;font-size:.98rem;flex:1}
+.meta{display:flex;flex-direction:column;gap:2px;font-size:.88rem;font-weight:700;color:var(--gris);border-top:2px dashed var(--borde);padding-top:10px}
+.acts{display:flex;gap:10px;margin-top:6px}
+.acts .btn{flex:1}
+.vacio{grid-column:1/-1;text-align:center;background:var(--nube);border-radius:24px;padding:50px 20px;font-weight:700}
+
+/* Modal detalle */
+dialog{border:0;border-radius:28px;max-width:760px;width:calc(100% - 28px);margin:auto;background:var(--nube);color:var(--azul);padding:0;overflow:hidden;box-shadow:0 20px 60px rgba(11,53,88,.5)}
+dialog::backdrop{background:rgba(11,53,88,.65)}
+.det{display:grid;grid-template-columns:1fr 1fr}
+.det .foto{aspect-ratio:auto;min-height:320px;cursor:default;border-radius:0}
+.det .txt{padding:28px;display:flex;flex-direction:column;gap:10px;max-height:80vh;overflow:auto}
+.det h2{font-size:2rem;color:var(--rojo);line-height:1.1}
+.det .pr{font-family:'Lilita One';font-size:1.9rem}
+.det .larga{white-space:pre-line;font-weight:600}
+.det dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-weight:700;font-size:.95rem;border-top:2px dashed var(--borde);padding-top:12px}
+.det dt{color:var(--gris)}
+.cerrar{position:absolute;right:14px;top:14px;z-index:2;background:var(--azul);color:#fff;border:0;width:38px;height:38px;border-radius:50%;font-size:1.2rem;cursor:pointer}
+@media(max-width:640px){.det{grid-template-columns:1fr}.det .foto{min-height:220px}}
+
+/* Vender */
+.vender{background:var(--nube);border-top:6px dashed var(--rojo);border-bottom:6px dashed var(--rojo)}
+.vender .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:50px}
+@media(max-width:900px){.vender .wrap{grid-template-columns:1fr}}
+.vender h2{font-size:clamp(2.2rem,5vw,3.2rem);color:var(--rojo);margin-bottom:14px}
+.pasos{list-style:none;display:grid;gap:12px;margin-top:20px}
+.pasos li{background:var(--celeste2);border-radius:16px;padding:14px 18px;font-weight:700}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form .full{grid-column:1/-1}
+label{display:grid;gap:6px;font-weight:800;font-size:.93rem}
+label small{font-weight:600;color:var(--gris)}
+textarea{min-height:90px;resize:vertical}
+.prev{display:none;width:100%;max-height:180px;object-fit:cover;border-radius:16px}
+@media(max-width:560px){form{grid-template-columns:1fr}}
+
+/* Comunidad */
+.comu{background:var(--rojo);color:#fff;text-align:center}
+.comu h2{font-size:clamp(2.2rem,5vw,3.4rem);text-shadow:3px 3px 0 var(--rojo2)}
+.comu p{max-width:38rem;margin:10px auto 26px;font-weight:700}
+.comu .acc{justify-content:center}
+
+footer{background:var(--azul);color:#fff;padding:28px 0;font-weight:600}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--celeste);text-decoration:none;font-weight:800}
+
+/* Botones flotantes */
+.flot{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.flot a{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:800;padding:12px 18px 12px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(11,53,88,.4);transition:transform .15s}
+.flot a:hover{transform:scale(1.06)}
+.flot svg{width:26px;height:26px;fill:#fff;flex:none}
+.f-wa{background:#1FAF55}
+.f-tg{background:#229ED9}
+.f-gr{background:var(--rojo);animation:late 2.4s ease-in-out infinite}
+@keyframes late{50%{transform:scale(1.06)}}
+@media(max-width:560px){.flot a span{display:none}.flot a{padding:13px}}
+#aviso{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);background:var(--azul);color:#fff;padding:12px 22px;border-radius:999px;font-weight:800;transition:transform .25s;z-index:60}
+#aviso.on{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}#nieve{display:none}}
+</style>
+</head>
+<body>
+
+<div id="nieve" aria-hidden="true"></div>
+<div class="luces" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">🎄 Mercadito Peru</a>
+    <a class="l" href="#productos">Productos</a>
+    <a class="l" href="#vender">Vender</a>
+    <a class="l" href="#comunidad">Comunidad</a>
+    <a class="btn chico" href="https://wa.me/51933940275?text=Hola%20Mercadito%20Peru" target="_blank" rel="noopener">Contactar</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1><small>🎅 Ofertas de Navidad</small>Mercadito Peru</h1>
+      <p class="sub">Compra y vende entre peruanos. Mira los productos, escríbele al vendedor por WhatsApp y publica los tuyos gratis estas fiestas.</p>
+      <div class="acc">
+        <a class="btn" href="#productos">🎁 Ver productos</a>
+        <a class="btn blanco" href="#vender">Publicar un producto</a>
+      </div>
+    </div>
+    <aside class="contacto">
+      <span class="gorro" aria-hidden="true">🎅</span>
+      <h2>Atención directa</h2>
+      <div class="dato"><small>WhatsApp</small><a href="https://wa.me/51933940275" target="_blank" rel="noopener">933 940 275</a></div>
+      <div class="dato"><small>Grupo de Telegram</small><a href="https://t.me/MercaditoKarma" target="_blank" rel="noopener">t.me/MercaditoKarma</a></div>
+    </aside>
+  </div>
+  <div class="nubes" aria-hidden="true"></div>
+</section>
+
+<section class="seccion" id="productos">
+  <div class="wrap">
+    <div class="tit"><h2>Regalos y ofertas</h2><p id="contador"></p></div>
+    <div class="buscador"><input id="buscar" type="search" placeholder="Buscar un producto…" aria-label="Buscar producto"></div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="seccion vender" id="vender">
+  <div class="wrap">
+    <div>
+      <h2>Publica tu producto</h2>
+      <p style="font-weight:600">Llena la plantilla y tu producto aparece en el mercadito. Los compradores te escriben directo a tu WhatsApp.</p>
+      <ul class="pasos">
+        <li>1. Escribe el nombre, precio y categoría</li>
+        <li>2. Cuenta qué es y en qué estado está</li>
+        <li>3. Sube una foto clara</li>
+        <li>4. Pon tu WhatsApp y publica</li>
+      </ul>
+    </div>
+    <form id="form">
+      <label class="full">Nombre del producto<input id="f-nombre" required maxlength="60" placeholder="Ej. Panetón artesanal 1 kg"></label>
+      <label>Precio en soles<input id="f-precio" type="number" min="0" step="0.10" required placeholder="25.00"></label>
+      <label>Categoría<select id="f-cat" required></select></label>
+      <label>Estado<select id="f-cond"><option>Nuevo</option><option>Usado</option><option>Hecho a pedido</option></select></label>
+      <label>Ubicación o delivery<input id="f-ubic" maxlength="50" placeholder="Ej. Lima, envíos a todo el Perú"></label>
+      <label class="full">Descripción corta <small>(se ve en la tarjeta)</small><input id="f-corta" maxlength="110" placeholder="Una frase que resuma el producto"></label>
+      <label class="full">Descripción completa <small>(se ve al tocar "Ver detalles": medidas, colores, garantía, formas de pago)</small><textarea id="f-larga" maxlength="700" placeholder="Cuenta todo lo que el comprador necesita saber"></textarea></label>
+      <label>Vendedor o tienda<input id="f-vend" maxlength="40" placeholder="Ej. Tienda Rosa"></label>
+      <label>WhatsApp del vendedor<input id="f-tel" type="tel" inputmode="numeric" maxlength="9" placeholder="9XXXXXXXX"></label>
+      <label class="full">Foto<input id="f-foto" type="file" accept="image/*"></label>
+      <img class="prev full" id="prev" alt="Vista previa de la foto">
+      <button class="btn full" type="submit">🎁 Publicar producto</button>
+    </form>
+  </div>
+</section>
+
+<section class="seccion comu" id="comunidad">
+  <div class="wrap">
+    <h2>Únete al grupo de Telegram</h2>
+    <p>Ofertas, productos nuevos y vendedores del mercadito todos los días. ¡Entra y compra con la comunidad!</p>
+    <div class="acc">
+      <a class="btn blanco" href="https://t.me/MercaditoKarma" target="_blank" rel="noopener">Entrar al grupo</a>
+      <a class="btn blanco" href="https://wa.me/51933940275" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="anio"></span> Mercadito Peru · Felices fiestas 🎄</span>
+    <span><a href="https://wa.me/51933940275" target="_blank" rel="noopener">WhatsApp 933 940 275</a> · <a href="https://t.me/MercaditoKarma" target="_blank" rel="noopener">Telegram</a></span>
+  </div>
+</footer>
+
+<dialog id="modal" aria-label="Detalle del producto"><button class="cerrar" id="cerrar" aria-label="Cerrar">✕</button><div id="detalle"></div></dialog>
+
+<nav class="flot" aria-label="Contacto rápido">
+  <a class="f-gr" href="https://t.me/MercaditoKarma" target="_blank" rel="noopener" aria-label="Unirse al grupo"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><span>Unirse al grupo</span></a>
+  <a class="f-tg" href="https://t.me/MercaditoKarma" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.5 3.5 2.8 10.7c-1 .4-1 1.1-.2 1.3l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8L22.9 5c.3-1.3-.5-1.9-1.4-1.5zM8.6 13.2l9.8-6.2c.5-.3.9-.1.5.2l-8.1 7.3-.3 3.3-1.9-4.6z"/></svg><span>Telegram</span></a>
+  <a class="f-wa" href="https://wa.me/51933940275?text=Hola%20Mercadito%20Peru" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.4-.2-2.8.7.8-2.7-.3-.4A8 8 0 0 1 12 4zM8.6 7.5c-.2 0-.5.1-.7.4-.4.5-.9 1.2-.6 2.2.6 1.9 2.2 3.8 4.3 4.9 1.2.6 2.2.7 3 .4.7-.3 1.100-.9 1.200-1.400.1-.3 0-.5-.2-.6l-1.700-.8c-.2-.1-.4-.1-.5.1l-.7.9c-.1.1-.3.2-.5.1-1.100-.5-2-1.300-2.600-2.400-.1-.2-.1-.4 0-.5l.5-.6c.1-.2.2-.4.1-.6L9.100 7.700c-.1-.2-.3-.2-.5-.2z"/></svg><span>WhatsApp</span></a>
+</nav>
+<div id="aviso" role="status"></div>
+
+<script>
+const TEL_TIENDA = "51933940275";
+const CATS = ["Comida","Ropa","Tecnología","Hogar","Belleza","Artesanía","Regalos","Otros"];
+const ICONOS = {Comida:"🍫",Ropa:"🧣","Tecnología":"📱",Hogar:"🏠",Belleza:"💄","Artesanía":"🧶",Regalos:"🎁",Otros:"📦"};
+const KEY = "mercadito_peru_v2";
+
+const ejemplos = [
+  {id:1,nombre:"Panetón artesanal 1 kg",precio:32,cat:"Comida",cond:"Nuevo",ubic:"Lima, delivery",corta:"Esponjoso, con frutas confitadas y pasas.",larga:"Panetón artesanal de 1 kg, horneado el mismo día.\nIncluye caja de regalo y tarjeta navideña.\nPedidos por docena con descuento.\nPago por Yape, Plin o efectivo.",vend:"Dulce Hogar",tel:"",foto:""},
+  {id:2,nombre:"Chullo de alpaca",precio:45,cat:"Ropa",cond:"Nuevo",ubic:"Cusco, envíos a todo el Perú",corta:"Tejido a mano, abrigador y suave.",larga:"Chullo 100% alpaca, tejido a mano por artesanas cusqueñas.\nColores: rojo, azul, blanco y negro.\nTalla única para adulto.\nIdeal para regalo de Navidad.",vend:"Tejidos Cusco",tel:"",foto:""},
+  {id:3,nombre:"Retablo ayacuchano",precio:80,cat:"Artesanía",cond:"Hecho a pedido",ubic:"Ayacucho",corta:"Pieza decorativa hecha a mano.",larga:"Retablo de madera pintado a mano, tamaño mediano (30 x 25 cm).\nEscena de nacimiento navideño.\nTiempo de elaboración: 5 días.\nSe envía con embalaje protegido.",vend:"Arte Huamanga",tel:"",foto:""}
+];
+
+let productos = [];
+try { productos = JSON.parse(localStorage.getItem(KEY)) || ejemplos; } catch { productos = ejemplos; }
+const guardar = () => { try { localStorage.setItem(KEY, JSON.stringify(productos)); } catch { aviso("No se pudo guardar en este navegador"); } };
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function aviso(t){ const a=$("aviso"); a.textContent=t; a.classList.add("on"); setTimeout(()=>a.classList.remove("on"),2600); }
+
+let catActiva = "";
+$("f-cat").innerHTML = CATS.map(c=>`<option>${c}</option>`).join("");
+function pintarChips(){
+  $("chips").innerHTML = ["Todo",...CATS].map(c=>`<button class="chip ${(c==="Todo"&&!catActiva)||c===catActiva?"on":""}" data-c="${c==="Todo"?"":c}">${c}</button>`).join("");
+}
+$("chips").addEventListener("click", e => { const b=e.target.closest(".chip"); if(!b) return; catActiva=b.dataset.c; pintarChips(); pintar(); });
+$("anio").textContent = new Date().getFullYear();
+
+const wa = (p, msg) => `https://wa.me/${p.tel?"51"+p.tel:TEL_TIENDA}?text=${encodeURIComponent(msg)}`;
+const msgDe = p => `Hola, vi "${p.nombre}" (S/ ${Number(p.precio).toFixed(2)}) en Mercadito Peru y me interesa.`;
+const fotoHTML = p => p.foto ? `<img src="${p.foto}" alt="${esc(p.nombre)}">` : `<span aria-hidden="true">${ICONOS[p.cat]||"🎁"}</span>`;
+
+function pintar(){
+  const q = $("buscar").value.trim().toLowerCase();
+  const lista = productos.filter(p => (!catActiva || p.cat===catActiva) && (!q || (p.nombre+" "+(p.corta||"")+" "+(p.larga||"")).toLowerCase().includes(q)));
+  $("contador").textContent = lista.length + (lista.length===1 ? " producto disponible" : " productos disponibles");
+  if(!lista.length){ $("grid").innerHTML = `<div class="vacio">No encontramos productos. ¡Publica el primero desde la plantilla! 🎁</div>`; return; }
+  $("grid").innerHTML = lista.map(p => `
+    <article class="prod">
+      <div class="foto" data-ver="${p.id}" role="button" tabindex="0" aria-label="Ver detalles de ${esc(p.nombre)}">
+        ${fotoHTML(p)}
+        <span class="etq">${esc(p.cat)}</span><span class="cond">${esc(p.cond||"Nuevo")}</span>
+        <span class="precio">S/ ${Number(p.precio).toFixed(2)}</span>
+      </div>
+      <div class="cuerpo">
+        <h3>${esc(p.nombre)}</h3>
+        <p>${esc(p.corta||"")}</p>
+        <div class="meta"><span>🏪 ${esc(p.vend||"Mercadito Peru")}</span><span>📍 ${esc(p.ubic||"Todo el Perú")}</span></div>
+        <div class="acts">
+          <button class="btn blanco chico" data-ver="${p.id}">Ver detalles</button>
+          <a class="btn chico" target="_blank" rel="noopener" href="${wa(p,msgDe(p))}">Comprar</a>
+        </div>
+      </div>
+    </article>`).join("");
+}
+
+function abrir(id){
+  const p = productos.find(x=>x.id===Number(id)); if(!p) return;
+  $("detalle").innerHTML = `<div class="det">
+    <div class="foto">${fotoHTML(p)}<span class="etq">${esc(p.cat)}</span></div>
+    <div class="txt">
+      <h2>${esc(p.nombre)}</h2>
+      <div class="pr">S/ ${Number(p.precio).toFixed(2)}</div>
+      <p class="larga">${esc(p.larga||p.corta||"El vendedor no agregó más detalles. Escríbele para consultar.")}</p>
+      <dl><dt>Estado</dt><dd>${esc(p.cond||"Nuevo")}</dd><dt>Vendedor</dt><dd>${esc(p.vend||"Mercadito Peru")}</dd><dt>Ubicación</dt><dd>${esc(p.ubic||"Todo el Perú")}</dd></dl>
+      <a class="btn" target="_blank" rel="noopener" href="${wa(p,msgDe(p))}">Comprar por WhatsApp</a>
+      <button class="btn blanco chico" data-del="${p.id}" style="box-shadow:none;border:2px solid var(--borde)">Eliminar este producto</button>
+    </div></div>`;
+  $("modal").showModal();
+}
+$("grid").addEventListener("click", e => { const b=e.target.closest("[data-ver]"); if(b) abrir(b.dataset.ver); });
+$("grid").addEventListener("keydown", e => { if(e.key==="Enter"){ const b=e.target.closest("[data-ver]"); if(b) abrir(b.dataset.ver); } });
+$("cerrar").addEventListener("click", () => $("modal").close());
+$("modal").addEventListener("click", e => { if(e.target===$("modal")) $("modal").close(); });
+$("detalle").addEventListener("click", e => {
+  const b = e.target.closest("[data-del]"); if(!b) return;
+  if(!confirm("¿Eliminar este producto?")) return;
+  productos = productos.filter(p => p.id !== Number(b.dataset.del));
+  guardar(); $("modal").close(); pintar(); aviso("Producto eliminado");
+});
+$("buscar").addEventListener("input", pintar);
+
+let fotoData = "";
+$("f-foto").addEventListener("change", e => {
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 800/Math.max(img.width,img.height));
+      const cv = document.createElement("canvas");
+      cv.width = img.width*k; cv.height = img.height*k;
+      cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+      fotoData = cv.toDataURL("image/jpeg",.78);
+      $("prev").src = fotoData; $("prev").style.display = "block";
+    };
+    img.src = r.result;
+  };
+  r.readAsDataURL(f);
+});
+
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const tel = $("f-tel").value.replace(/\D/g,"");
+  if(tel && tel.length!==9){ aviso("El WhatsApp debe tener 9 dígitos"); return; }
+  productos.unshift({
+    id: Date.now(), nombre: $("f-nombre").value.trim(), precio: $("f-precio").value,
+    cat: $("f-cat").value, cond: $("f-cond").value, ubic: $("f-ubic").value.trim(),
+    corta: $("f-corta").value.trim(), larga: $("f-larga").value.trim(),
+    vend: $("f-vend").value.trim(), tel, foto: fotoData
+  });
+  guardar(); e.target.reset(); fotoData=""; $("prev").style.display="none";
+  catActiva=""; pintarChips(); pintar(); aviso("Producto publicado 🎁");
+  $("productos").scrollIntoView({behavior:"smooth"});
+});
+
+// Nieve
+(function(){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const n = $("nieve");
+  for(let i=0;i<38;i++){
+    const s = document.createElement("span");
+    s.textContent = i%3 ? "❄" : "•";
+    s.style.left = Math.random()*100+"%";
+    s.style.fontSize = (10+Math.random()*16)+"px";
+    s.style.opacity = .5+Math.random()*.5;
+    s.style.animationDuration = (9+Math.random()*12)+"s";
+    s.style.animationDelay = (-Math.random()*20)+"s";
+    n.appendChild(s);
+  }
+})();
+
+pintarChips(); pintar();
+</script>
+</body>
+</html>
